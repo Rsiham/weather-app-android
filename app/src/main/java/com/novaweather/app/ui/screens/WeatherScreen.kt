@@ -3,7 +3,6 @@ package com.novaweather.app.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -24,8 +23,6 @@ private val Panel = Color.White.copy(alpha = 0.12f)
 @Composable
 fun WeatherScreen(
     state: WeatherUiState,
-    onSearch: (String) -> Unit,
-    onSelectCity: (com.novaweather.app.domain.model.City) -> Unit,
     onRefresh: () -> Unit
 ) {
     LazyColumn(
@@ -55,63 +52,6 @@ fun WeatherScreen(
 
                 TextButton(onClick = onRefresh) {
                     Text("Refresh", color = Lavender)
-                }
-            }
-        }
-
-        item {
-            OutlinedTextField(
-                value = state.searchQuery,
-                onValueChange = onSearch,
-                placeholder = {
-                    Text("Search a city...", color = Lavender)
-                },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedTextColor = Color.White,
-                    unfocusedTextColor = Color.White,
-                    focusedBorderColor = Lavender,
-                    unfocusedBorderColor = Lavender.copy(alpha = 0.5f),
-                    cursorColor = Color.White
-                )
-            )
-        }
-
-        if (state.isSearching) {
-            item {
-                LinearProgressIndicator(
-                    modifier = Modifier.fillMaxWidth(),
-                    color = Lavender
-                )
-            }
-        }
-
-        state.searchError?.let { error ->
-            item {
-                Text(error, color = Lavender)
-            }
-        }
-
-        items(state.cities, key = { it.id }) { city ->
-            Card(
-                onClick = { onSelectCity(city) },
-                colors = CardDefaults.cardColors(
-                    containerColor = Panel
-                )
-            ) {
-                Column(Modifier.fillMaxWidth().padding(16.dp)) {
-                    Text(
-                        city.name,
-                        color = Color.White,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        listOfNotNull(city.region, city.country)
-                            .joinToString(", "),
-                        color = Lavender
-                    )
                 }
             }
         }
@@ -215,56 +155,6 @@ fun WeatherScreen(
                         "Wind speed",
                         "${weather.windSpeed.roundToInt()} km/h",
                         Modifier.weight(1f)
-                    )
-                }
-            }
-
-            item {
-                Text(
-                    "7-day forecast",
-                    color = Color.White,
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-
-            items(weather.forecast, key = { it.date }) { day ->
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(Panel, RoundedCornerShape(14.dp))
-                        .padding(14.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        java.time.LocalDate.parse(day.date)
-                            .format(
-                                java.time.format.DateTimeFormatter
-                                    .ofPattern("EEE, MMM d", java.util.Locale.ENGLISH)
-                            ),
-                        modifier = Modifier.weight(1f),
-                        color = Color.White,
-                        fontSize = 13.sp
-                    )
-
-                    Text(
-                        weatherSymbol(day.weatherCode),
-                        fontSize = 23.sp
-                    )
-
-                    Spacer(Modifier.width(16.dp))
-
-                    Text(
-                        "${day.minTemperature.roundToInt()}°",
-                        color = Lavender
-                    )
-
-                    Spacer(Modifier.width(12.dp))
-
-                    Text(
-                        "${day.maxTemperature.roundToInt()}°",
-                        color = Color.White,
-                        fontWeight = FontWeight.Bold
                     )
                 }
             }
