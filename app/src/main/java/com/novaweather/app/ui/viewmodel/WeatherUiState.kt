@@ -1,0 +1,15 @@
+package com.novaweather.app.ui.viewmodel
+
+import com.novaweather.app.domain.model.City
+import com.novaweather.app.domain.model.Weather
+
+data class WeatherUiState(
+    val searchQuery: String = "",
+    val cities: List<City> = emptyList(),
+    val selectedCity: City? = null,
+    val weather: Weather? = null,
+    val isLoading: Boolean = false,
+    val isSearching: Boolean = false,
+    val error: String? = null,
+    val searchError: String? = null
+)
