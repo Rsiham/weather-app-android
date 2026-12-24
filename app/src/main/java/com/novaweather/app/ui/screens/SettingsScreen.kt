@@ -11,11 +11,13 @@ import com.novaweather.app.R
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import com.novaweather.app.ui.theme.NovaTheme
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.novaweather.app.domain.model.TemperatureUnit
 import com.novaweather.app.domain.model.AppLanguage
+import com.novaweather.app.domain.model.AppTheme
 import com.novaweather.app.domain.model.TemperatureFormatter
 import com.novaweather.app.ui.viewmodel.WeatherUiState
 
@@ -23,10 +25,11 @@ import com.novaweather.app.ui.viewmodel.WeatherUiState
 fun SettingsScreen(
     state: WeatherUiState,
     onTemperatureUnitChange: (TemperatureUnit) -> Unit,
-    onLanguageChange: (AppLanguage) -> Unit
+    onLanguageChange: (AppLanguage) -> Unit,
+    onThemeChange: (AppTheme) -> Unit
 ) {
 
-    val lavender = Color(0xFFE9D5FF)
+    val lavender = NovaTheme.colors.textSecondary
 
     LazyColumn(
         modifier = Modifier
@@ -34,8 +37,8 @@ fun SettingsScreen(
             .background(
                 Brush.verticalGradient(
                     listOf(
-                        Color(0xFF21133D),
-                        Color(0xFF6842A9)
+                        NovaTheme.colors.backgroundTop,
+                        NovaTheme.colors.backgroundBottom
                     )
                 )
             ),
@@ -45,7 +48,7 @@ fun SettingsScreen(
         item {
             Text(
                 stringResource(R.string.nav_settings),
-                color = Color.White,
+                color = NovaTheme.colors.textPrimary,
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -64,14 +67,14 @@ fun SettingsScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(
-                        Color.White.copy(alpha = 0.12f),
+                        NovaTheme.colors.card,
                         RoundedCornerShape(16.dp)
                     )
                     .padding(18.dp)
             ) {
                 Text(
                     stringResource(R.string.temperature_unit),
-                    color = Color.White,
+                    color = NovaTheme.colors.textPrimary,
                     fontWeight = FontWeight.Bold
                 )
 
@@ -109,7 +112,7 @@ fun SettingsScreen(
                         10.0,
                         state.preferences.temperatureUnit
                     ),
-                    color = Color(0xFFFFD166),
+                    color = NovaTheme.colors.highlight,
                     fontSize = 26.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -118,7 +121,7 @@ fun SettingsScreen(
 
         state.preferencesError?.let { error ->
             item {
-                Text(stringResource(error), color = Color(0xFFFFB4AB))
+                Text(stringResource(error), color = NovaTheme.colors.error)
             }
         }
 
@@ -127,14 +130,14 @@ fun SettingsScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(
-                        Color.White.copy(alpha = 0.12f),
+                        NovaTheme.colors.card,
                         RoundedCornerShape(16.dp)
                     )
                     .padding(18.dp)
             ) {
                 Text(
                     stringResource(R.string.language),
-                    color = Color.White,
+                    color = NovaTheme.colors.textPrimary,
                     fontWeight = FontWeight.Bold
                 )
 
@@ -162,7 +165,46 @@ fun SettingsScreen(
         }
 
         item {
-            SettingsRow(stringResource(R.string.appearance), stringResource(R.string.dark_theme))
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(
+                        NovaTheme.colors.card,
+                        RoundedCornerShape(16.dp)
+                    )
+                    .padding(18.dp)
+            ) {
+                Text(
+                    stringResource(R.string.appearance),
+                    color = NovaTheme.colors.textPrimary,
+                    fontWeight = FontWeight.Bold
+                )
+
+                Spacer(Modifier.height(12.dp))
+
+                Row(
+                    horizontalArrangement =
+                        Arrangement.spacedBy(8.dp)
+                ) {
+                    AppTheme.entries.forEach { theme ->
+                        FilterChip(
+                            selected =
+                                state.preferences.theme == theme,
+                            onClick = { onThemeChange(theme) },
+                            label = {
+                                Text(
+                                    stringResource(
+                                        if (theme == AppTheme.LIGHT)
+                                            R.string.light_theme
+                                        else
+                                            R.string.dark_theme
+                                    )
+                                )
+                            }
+                        )
+                    }
+                }
+            }
         }
 
         item {
@@ -204,14 +246,14 @@ private fun SettingsRow(
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                Color.White.copy(alpha = 0.12f),
+                NovaTheme.colors.card,
                 RoundedCornerShape(16.dp)
             )
             .padding(18.dp)
     ) {
         Text(
             title,
-            color = Color.White,
+            color = NovaTheme.colors.textPrimary,
             fontWeight = FontWeight.Bold,
             fontSize = 16.sp
         )
@@ -220,7 +262,7 @@ private fun SettingsRow(
 
         Text(
             value,
-            color = Color(0xFFE9D5FF),
+            color = NovaTheme.colors.textSecondary,
             fontSize = 14.sp
         )
     }

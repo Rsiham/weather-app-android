@@ -12,8 +12,58 @@ object WeatherPaletteProvider {
 
     fun getPalette(
         weatherCode: Int,
-        isDay: Boolean
+        isDay: Boolean,
+        darkTheme: Boolean = true
     ): WeatherPalette {
+
+        if (!darkTheme) {
+            return when {
+
+                weatherCode in 95..99 ->
+                    WeatherPalette(
+                        Color(0xFFE7E3F1),
+                        Color(0xFFD5CBE8),
+                        Color(0xFF6842A9)
+                    )
+
+                weatherCode in 71..77 ||
+                weatherCode in 85..86 ->
+                    WeatherPalette(
+                        Color(0xFFF4F8FF),
+                        Color(0xFFDCE8F8),
+                        Color(0xFF42618D)
+                    )
+
+                weatherCode in 51..67 ||
+                weatherCode in 80..82 ->
+                    WeatherPalette(
+                        Color(0xFFE2EAF4),
+                        Color(0xFFCAD8E8),
+                        Color(0xFF425D7D)
+                    )
+
+                !isDay ->
+                    WeatherPalette(
+                        Color(0xFFF8F5FF),
+                        Color(0xFFE9D5FF),
+                        Color(0xFF6842A9)
+                    )
+
+                weatherCode in 0..1 ->
+                    WeatherPalette(
+                        Color(0xFFDCEEFF),
+                        Color(0xFFFFF3D6),
+                        Color(0xFF946200)
+                    )
+
+                else ->
+                    WeatherPalette(
+                        Color(0xFFF0F3F8),
+                        Color(0xFFDCE3EF),
+                        Color(0xFF526580)
+                    )
+            }
+        }
 
         return when {
 
@@ -58,7 +108,7 @@ object WeatherPaletteProvider {
                 WeatherPalette(
                     Color(0xFF46546D),
                     Color(0xFF59677D),
-                    Color(0xFFFFFFFF)
+                    Color.White
                 )
         }
     }

@@ -13,6 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import com.novaweather.app.ui.theme.NovaTheme
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -33,7 +34,7 @@ fun ForecastScreen(
 ) {
     val locale = LocalConfiguration.current.locales[0]
 
-    val lavender = Color(0xFFE9D5FF)
+    val lavender = NovaTheme.colors.textSecondary
 
     LazyColumn(
         modifier = Modifier
@@ -41,8 +42,8 @@ fun ForecastScreen(
             .background(
                 Brush.verticalGradient(
                     listOf(
-                        Color(0xFF21133D),
-                        Color(0xFF6842A9)
+                        NovaTheme.colors.backgroundTop,
+                        NovaTheme.colors.backgroundBottom
                     )
                 )
             ),
@@ -52,7 +53,7 @@ fun ForecastScreen(
         item {
             Text(
                 stringResource(R.string.nav_forecast),
-                color = Color.White,
+                color = NovaTheme.colors.textPrimary,
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -66,7 +67,7 @@ fun ForecastScreen(
 
         state.error?.let { error ->
             item {
-                Text(stringResource(error), color = Color.White)
+                Text(stringResource(error), color = NovaTheme.colors.textPrimary)
                 TextButton(onClick = onRefresh) {
                     Text(stringResource(R.string.try_again), color = lavender)
                 }
@@ -85,7 +86,7 @@ fun ForecastScreen(
             item {
                 Text(
                     weather.city.name,
-                    color = Color.White,
+                    color = NovaTheme.colors.textPrimary,
                     fontSize = 22.sp
                 )
 
@@ -100,7 +101,7 @@ fun ForecastScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .background(
-                            Color.White.copy(alpha = 0.12f),
+                            NovaTheme.colors.card,
                             RoundedCornerShape(18.dp)
                         )
                         .padding(16.dp)
@@ -111,7 +112,7 @@ fun ForecastScreen(
                                 FormatStyle.FULL
                             ).withLocale(locale)
                         ),
-                        color = Color.White,
+                        color = NovaTheme.colors.textPrimary,
                         fontWeight = FontWeight.Bold
                     )
 
@@ -137,7 +138,7 @@ fun ForecastScreen(
 
                         Text(
                             stringResource(R.string.max_temperature, TemperatureFormatter.format(day.maxTemperature, state.preferences.temperatureUnit)),
-                            color = Color.White,
+                            color = NovaTheme.colors.textPrimary,
                             fontWeight = FontWeight.Bold
                         )
                     }

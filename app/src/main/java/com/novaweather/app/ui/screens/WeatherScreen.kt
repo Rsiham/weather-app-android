@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import com.novaweather.app.ui.theme.NovaTheme
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -24,8 +25,12 @@ import com.novaweather.app.ui.theme.WeatherPaletteProvider
 import kotlin.math.roundToInt
 import com.novaweather.app.domain.model.TemperatureFormatter
 
-private val Lavender = Color(0xFFE9D5FF)
-private val Panel = Color.White.copy(alpha = 0.12f)
+private val Lavender: Color
+    @Composable
+    get() = NovaTheme.colors.textSecondary
+private val Panel: Color
+    @Composable
+    get() = NovaTheme.colors.card
 
 @Composable
 fun WeatherScreen(
@@ -35,7 +40,8 @@ fun WeatherScreen(
 ) {
     val palette = WeatherPaletteProvider.getPalette(
         weatherCode = state.weather?.weatherCode ?: 0,
-        isDay = state.weather?.isDay ?: false
+        isDay = state.weather?.isDay ?: false,
+        darkTheme = NovaTheme.colors.isDark
     )
 
     val animatedTop by animateColorAsState(
@@ -79,7 +85,7 @@ fun WeatherScreen(
             ) {
                 Text(
                     "NovaWeather",
-                    color = Color.White,
+                    color = NovaTheme.colors.textPrimary,
                     fontSize = 25.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -96,14 +102,14 @@ fun WeatherScreen(
                 enabled = !state.isLocating,
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF6842A9),
+                    containerColor = NovaTheme.colors.accent,
                     contentColor = Color.White
                 )
             ) {
                 if (state.isLocating) {
                     CircularProgressIndicator(
                         modifier = Modifier.size(18.dp),
-                        color = Color.White,
+                        color = NovaTheme.colors.textPrimary,
                         strokeWidth = 2.dp
                     )
                     Spacer(Modifier.width(10.dp))
@@ -118,7 +124,7 @@ fun WeatherScreen(
             item {
                 Text(
                     stringResource(error),
-                    color = Color(0xFFFFD6D6),
+                    color = NovaTheme.colors.error,
                     fontSize = 13.sp
                 )
             }
@@ -138,7 +144,7 @@ fun WeatherScreen(
         state.error?.let { error ->
             item {
                 Column {
-                    Text(stringResource(error), color = Color.White)
+                    Text(stringResource(error), color = NovaTheme.colors.textPrimary)
                     Button(onClick = onRefresh) {
                         Text(stringResource(R.string.try_again))
                     }
@@ -164,7 +170,7 @@ fun WeatherScreen(
                 ) {
                     Text(
                         weather.city.name,
-                        color = Color.White,
+                        color = NovaTheme.colors.textPrimary,
                         fontSize = 25.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -188,7 +194,7 @@ fun WeatherScreen(
                                 state.preferences.temperatureUnit
                             ),
                             fontSize = 76.sp,
-                            color = Color.White,
+                            color = NovaTheme.colors.textPrimary,
                             fontWeight = FontWeight.Light
                         )
 
@@ -200,7 +206,7 @@ fun WeatherScreen(
 
                     Text(
                         localizedWeatherCondition(weather.weatherCode),
-                        color = Color.White,
+                        color = NovaTheme.colors.textPrimary,
                         fontSize = 19.sp
                     )
 
@@ -256,7 +262,7 @@ private fun WeatherMetric(
         Spacer(Modifier.height(8.dp))
         Text(
             value,
-            color = Color.White,
+            color = NovaTheme.colors.textPrimary,
             fontSize = 21.sp,
             fontWeight = FontWeight.Bold
         )

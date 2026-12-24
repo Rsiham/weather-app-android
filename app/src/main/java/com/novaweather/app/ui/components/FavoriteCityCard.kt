@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import com.novaweather.app.ui.theme.NovaTheme
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -21,14 +22,14 @@ fun FavoriteCityCard(
     onSelect: () -> Unit,
     onToggleFavorite: () -> Unit
 ) {
-    val lavender = Color(0xFFE9D5FF)
+    val lavender = NovaTheme.colors.textSecondary
 
     Card(
         onClick = onSelect,
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(
-            containerColor = Color.White.copy(alpha = 0.12f)
+            containerColor = NovaTheme.colors.card
         )
     ) {
         Row(
@@ -42,7 +43,7 @@ fun FavoriteCityCard(
             ) {
                 Text(
                     text = city.name,
-                    color = Color.White,
+                    color = NovaTheme.colors.textPrimary,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -73,7 +74,7 @@ fun FavoriteCityCard(
                 Text(
                     text = if (isFavorite) "♥" else "♡",
                     color = if (isFavorite)
-                        Color(0xFFFFD166)
+                        NovaTheme.colors.highlight
                     else lavender,
                     fontSize = 28.sp
                 )

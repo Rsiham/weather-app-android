@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import com.novaweather.app.ui.theme.NovaTheme
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
@@ -32,9 +33,10 @@ fun HourlyForecastChart(
 ) {
     if (forecast.isEmpty()) return
 
-    val lavender = Color(0xFFE9D5FF)
-    val lineColor = Color(0xFFC4A5FF)
-    val pointColor = Color(0xFFFFD166)
+    val colors = NovaTheme.colors
+    val lavender = colors.textSecondary
+    val lineColor = colors.chartLine
+    val pointColor = colors.highlight
 
     val min = forecast.minOf { it.temperature } - 2
     val max = forecast.maxOf { it.temperature } + 2
@@ -47,14 +49,14 @@ fun HourlyForecastChart(
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                Color.White.copy(alpha = 0.12f),
+                colors.card,
                 RoundedCornerShape(24.dp)
             )
             .padding(16.dp)
     ) {
         Text(
             stringResource(R.string.hourly_forecast),
-            color = Color.White,
+            color = colors.textPrimary,
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold
         )
@@ -92,7 +94,7 @@ fun HourlyForecastChart(
                     val y = size.height * index / 3f
 
                     drawLine(
-                        color = Color.White.copy(alpha = 0.12f),
+                        color = colors.chartGrid,
                         start = Offset(0f, y),
                         end = Offset(size.width, y),
                         strokeWidth = 1.dp.toPx()
@@ -148,7 +150,7 @@ fun HourlyForecastChart(
                     ) {
                         Text(
                             TemperatureFormatter.format(hour.temperature, temperatureUnit),
-                            color = Color.White,
+                            color = colors.textPrimary,
                             fontWeight = FontWeight.Bold
                         )
 

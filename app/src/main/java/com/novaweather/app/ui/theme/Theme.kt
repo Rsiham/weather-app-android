@@ -1,58 +1,62 @@
 package com.novaweather.app.ui.theme
 
-import android.app.Activity
-import android.os.Build
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.graphics.Color
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+    primary = Color(0xFFC4A5FF),
+    onPrimary = Color(0xFF21133D),
+    primaryContainer = Color(0xFF6842A9),
+    onPrimaryContainer = Color.White,
+    secondaryContainer = Color(0xFF6842A9),
+    onSecondaryContainer = Color.White,
+    background = Color(0xFF21133D),
+    onBackground = Color.White,
+    surface = Color(0xFF30204D),
+    onSurface = Color.White,
+    error = Color(0xFFFFB4AB)
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
+    primary = Color(0xFF6842A9),
     onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    primaryContainer = Color(0xFFE9D5FF),
+    onPrimaryContainer = Color(0xFF21133D),
+    secondaryContainer = Color(0xFFE9D5FF),
+    onSecondaryContainer = Color(0xFF21133D),
+    background = Color(0xFFF8F5FF),
+    onBackground = Color(0xFF21133D),
+    surface = Color.White,
+    onSurface = Color(0xFF21133D),
+    error = Color(0xFFB3261E)
 )
 
 @Composable
 fun NovaWeatherTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    darkTheme: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
+    val colors = if (darkTheme)
+        DarkNovaColors
+    else
+        LightNovaColors
 
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
+    val colorScheme = if (darkTheme)
+        DarkColorScheme
+    else
+        LightColorScheme
+
+    CompositionLocalProvider(
+        LocalNovaColors provides colors
+    ) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = Typography,
+            content = content
+        )
     }
-
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
 }

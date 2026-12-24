@@ -12,6 +12,7 @@ import com.novaweather.app.R
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import com.novaweather.app.ui.theme.NovaTheme
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -26,7 +27,7 @@ fun CitiesScreen(
     onSelectCity: (City) -> Unit,
     onSetFavorite: (City, Boolean) -> Unit
 ) {
-    val lavender = Color(0xFFE9D5FF)
+    val lavender = NovaTheme.colors.textSecondary
     val favoriteIds = state.favorites.map { it.id }.toSet()
 
     LazyColumn(
@@ -35,8 +36,8 @@ fun CitiesScreen(
             .background(
                 Brush.verticalGradient(
                     listOf(
-                        Color(0xFF21133D),
-                        Color(0xFF6842A9)
+                        NovaTheme.colors.backgroundTop,
+                        NovaTheme.colors.backgroundBottom
                     )
                 )
             ),
@@ -46,7 +47,7 @@ fun CitiesScreen(
         item {
             Text(
                 stringResource(R.string.nav_cities),
-                color = Color.White,
+                color = NovaTheme.colors.textPrimary,
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -68,11 +69,11 @@ fun CitiesScreen(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedTextColor = Color.White,
-                    unfocusedTextColor = Color.White,
+                    focusedTextColor = NovaTheme.colors.textPrimary,
+                    unfocusedTextColor = NovaTheme.colors.textPrimary,
                     focusedBorderColor = lavender,
                     unfocusedBorderColor = lavender.copy(alpha = 0.5f),
-                    cursorColor = Color.White
+                    cursorColor = NovaTheme.colors.textPrimary
                 )
             )
         }
@@ -94,7 +95,7 @@ fun CitiesScreen(
 
         state.favoritesError?.let { error ->
             item {
-                Text(stringResource(error), color = Color(0xFFFFB4AB))
+                Text(stringResource(error), color = NovaTheme.colors.error)
             }
         }
 
@@ -147,7 +148,7 @@ fun CitiesScreen(
                 ) {
                     Text(
                         stringResource(R.string.my_favorites),
-                        color = Color.White,
+                        color = NovaTheme.colors.textPrimary,
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -170,14 +171,14 @@ fun CitiesScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .background(
-                                Color.White.copy(alpha = 0.12f),
+                                NovaTheme.colors.card,
                                 RoundedCornerShape(18.dp)
                             )
                             .padding(20.dp)
                     ) {
                         Text(
                             stringResource(R.string.no_favorites),
-                            color = Color.White,
+                            color = NovaTheme.colors.textPrimary,
                             fontWeight = FontWeight.Bold
                         )
 

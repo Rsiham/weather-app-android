@@ -14,6 +14,7 @@ import com.novaweather.app.R
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import com.novaweather.app.ui.theme.NovaTheme
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.*
@@ -64,10 +65,10 @@ fun NovaWeatherNavigation(viewModel: WeatherViewModel) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     Scaffold(
-        containerColor = Color(0xFF21133D),
+        containerColor = NovaTheme.colors.navigation,
         bottomBar = {
             NavigationBar(
-                containerColor = Color(0xFF21133D)
+                containerColor = NovaTheme.colors.navigation
             ) {
                 Screen.entries.forEach { screen ->
 
@@ -109,11 +110,11 @@ fun NovaWeatherNavigation(viewModel: WeatherViewModel) {
                         },
 
                         colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = Color.White,
-                            selectedTextColor = Color.White,
-                            indicatorColor = Color(0xFF6842A9),
-                            unselectedIconColor = Color(0xFFE9D5FF),
-                            unselectedTextColor = Color(0xFFE9D5FF)
+                            selectedIconColor = NovaTheme.colors.textPrimary,
+                            selectedTextColor = NovaTheme.colors.textPrimary,
+                            indicatorColor = NovaTheme.colors.navigationIndicator,
+                            unselectedIconColor = NovaTheme.colors.textSecondary,
+                            unselectedTextColor = NovaTheme.colors.textSecondary
                         )
                     )
                 }
@@ -167,7 +168,8 @@ fun NovaWeatherNavigation(viewModel: WeatherViewModel) {
                     state = state,
                     onTemperatureUnitChange =
                         viewModel::setTemperatureUnit,
-                    onLanguageChange = viewModel::setLanguage
+                    onLanguageChange = viewModel::setLanguage,
+                    onThemeChange = viewModel::setTheme
                 )
             }
         }
@@ -182,7 +184,7 @@ private fun PlaceholderScreen(title: String) {
     ) {
         Text(
             text = title,
-            color = Color.White,
+            color = NovaTheme.colors.textPrimary,
             fontSize = 28.sp
         )
     }

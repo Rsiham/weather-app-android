@@ -11,6 +11,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
 import com.novaweather.app.domain.model.AppLanguage
+import com.novaweather.app.domain.model.AppTheme
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -48,7 +49,25 @@ class MainActivity : AppCompatActivity() {
                 }
             }
 
-            NovaWeatherTheme {
+            val darkTheme =
+                state.preferences.theme == AppTheme.DARK
+
+            LaunchedEffect(darkTheme) {
+                val barStyle = if (darkTheme)
+                    SystemBarStyle.dark(Color.TRANSPARENT)
+                else
+                    SystemBarStyle.light(
+                        Color.TRANSPARENT,
+                        Color.TRANSPARENT
+                    )
+
+                enableEdgeToEdge(
+                    statusBarStyle = barStyle,
+                    navigationBarStyle = barStyle
+                )
+            }
+
+            NovaWeatherTheme(darkTheme = darkTheme) {
                 NovaWeatherNavigation(viewModel)
             }
         }

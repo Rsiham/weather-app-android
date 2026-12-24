@@ -5,6 +5,7 @@ import com.novaweather.app.R
 import com.novaweather.app.data.repository.PreferencesRepository
 import com.novaweather.app.domain.model.TemperatureUnit
 import com.novaweather.app.domain.model.AppLanguage
+import com.novaweather.app.domain.model.AppTheme
 import androidx.lifecycle.AndroidViewModel
 import com.novaweather.app.data.local.NovaWeatherDatabase
 import com.novaweather.app.data.repository.FavoritesRepository
@@ -83,6 +84,27 @@ class WeatherViewModel(
                         )
                     }
                 }
+        }
+    }
+
+    fun setTheme(theme: AppTheme) {
+        viewModelScope.launch {
+            try {
+                preferencesRepository.setTheme(theme)
+
+                _uiState.update {
+                    it.copy(preferencesError = null)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _uiState.update {
+                    it.copy(
+                        preferencesError =
+                            R.string.error_preferences_save
+                    )
+                }
+            }
         }
     }
 
