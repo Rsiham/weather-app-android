@@ -209,6 +209,18 @@ fun SettingsScreen(
 
         item {
             Text(
+                stringResource(R.string.privacy_title),
+                color = lavender,
+                fontSize = 13.sp
+            )
+        }
+
+        item {
+            PrivacyCard()
+        }
+
+        item {
+            Text(
                 stringResource(R.string.about),
                 color = lavender,
                 fontSize = 13.sp
@@ -265,5 +277,83 @@ private fun SettingsRow(
             color = NovaTheme.colors.textSecondary,
             fontSize = 14.sp
         )
+    }
+}
+
+
+@Composable
+private fun PrivacyCard() {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(
+                NovaTheme.colors.card,
+                RoundedCornerShape(16.dp)
+            )
+            .padding(18.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        PrivacyItem(
+            "📍",
+            stringResource(R.string.privacy_location_title),
+            stringResource(R.string.privacy_location_text)
+        )
+
+        PrivacyItem(
+            "💾",
+            stringResource(R.string.privacy_storage_title),
+            stringResource(R.string.privacy_storage_text)
+        )
+
+        PrivacyItem(
+            "🌐",
+            stringResource(R.string.privacy_provider_title),
+            stringResource(R.string.privacy_provider_text)
+        )
+
+        PrivacyItem(
+            "🔒",
+            stringResource(R.string.privacy_security_title),
+            stringResource(R.string.privacy_security_text)
+        )
+
+        PrivacyItem(
+            "🗑️",
+            stringResource(R.string.privacy_deletion_title),
+            stringResource(R.string.privacy_deletion_text)
+        )
+    }
+}
+
+@Composable
+private fun PrivacyItem(
+    symbol: String,
+    title: String,
+    description: String
+) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Text(symbol, fontSize = 22.sp)
+
+        Column(
+            modifier = Modifier.weight(1f)
+        ) {
+            Text(
+                title,
+                color = NovaTheme.colors.textPrimary,
+                fontWeight = FontWeight.Bold,
+                fontSize = 15.sp
+            )
+
+            Spacer(Modifier.height(4.dp))
+
+            Text(
+                description,
+                color = NovaTheme.colors.textSecondary,
+                fontSize = 13.sp,
+                lineHeight = 19.sp
+            )
+        }
     }
 }

@@ -66,4 +66,15 @@
     <string name="error_favorites_save">Impossible de modifier les favoris.</string>
     <string name="error_preferences_load">Impossible de charger les préférences.</string>
     <string name="error_preferences_save">Impossible de sauvegarder les préférences.</string>
+    <string name="privacy_title">CONFIDENTIALITÉ ET DONNÉES</string>
+    <string name="privacy_location_title">Localisation approximative</string>
+    <string name="privacy_location_text">La localisation est demandée uniquement lorsque vous utilisez cette fonctionnalité. Les coordonnées sont transmises à Open-Meteo pour les prévisions. Aucun accès en arrière-plan.</string>
+    <string name="privacy_storage_title">Stockage local</string>
+    <string name="privacy_storage_text">Les favoris et les préférences sont enregistrés sur votre appareil. Aucun compte requis.</string>
+    <string name="privacy_provider_title">Services tiers</string>
+    <string name="privacy_provider_text">La recherche de villes et les prévisions utilisent Open-Meteo. Les services de localisation Android peuvent identifier votre ville actuelle.</string>
+    <string name="privacy_security_title">Connexions sécurisées</string>
+    <string name="privacy_security_text">Les requêtes météo utilisent HTTPS. Les données de NovaWeather sont exclues des sauvegardes Android.</string>
+    <string name="privacy_deletion_title">Suppression des données</string>
+    <string name="privacy_deletion_text">Supprimez vos favoris dans NovaWeather ou effacez les données depuis les paramètres Android.</string>
 </resources>

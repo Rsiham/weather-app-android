@@ -67,4 +67,15 @@
     <string name="error_favorites_save">Unable to update favorites.</string>
     <string name="error_preferences_load">Unable to load preferences.</string>
     <string name="error_preferences_save">Unable to save preferences.</string>
+    <string name="privacy_title">PRIVACY &amp; DATA USAGE</string>
+    <string name="privacy_location_title">Approximate location</string>
+    <string name="privacy_location_text">Location is requested only when you use the location feature. Coordinates are sent to Open-Meteo for weather forecasts. No background location access.</string>
+    <string name="privacy_storage_title">Local storage</string>
+    <string name="privacy_storage_text">Favorite cities and preferences are stored on your device. No account is required.</string>
+    <string name="privacy_provider_title">Third-party services</string>
+    <string name="privacy_provider_text">City searches and weather forecasts use Open-Meteo. Android location services may be used to identify your current city.</string>
+    <string name="privacy_security_title">Secure connections</string>
+    <string name="privacy_security_text">Weather API requests use HTTPS. Application data is excluded from Android backups.</string>
+    <string name="privacy_deletion_title">Data deletion</string>
+    <string name="privacy_deletion_text">Remove favorites in the app or clear application storage in Android settings.</string>
 </resources>
