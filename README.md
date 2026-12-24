@@ -9,6 +9,20 @@
 ![Tests](https://img.shields.io/badge/Tests-59_passed-brightgreen)
 [![Android CI](https://github.com/Rsiham/weather-app-android/actions/workflows/android-ci.yml/badge.svg)](https://github.com/Rsiham/weather-app-android/actions/workflows/android-ci.yml)
 
+
+## Download & Try
+
+[![Download APK](https://img.shields.io/badge/Download-Android_APK-6842A9?style=for-the-badge&logo=android)](https://github.com/Rsiham/weather-app-android/releases/tag/v1.0.0)
+
+Try NovaWeather on your Android device.
+
+- Version: 1.0.0
+- APK size: approximately 16 MB
+- Minimum Android version: Android 8.0
+- No account or API key required
+
+Debug-signed APK for portfolio demonstration.
+
 ## Overview
 
 NovaWeather is a native Android weather application
