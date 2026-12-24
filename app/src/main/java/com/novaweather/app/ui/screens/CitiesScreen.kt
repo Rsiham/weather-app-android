@@ -14,16 +14,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.novaweather.app.domain.model.City
+import com.novaweather.app.ui.components.FavoriteCityCard
 import com.novaweather.app.ui.viewmodel.WeatherUiState
 
 @Composable
 fun CitiesScreen(
     state: WeatherUiState,
     onSearch: (String) -> Unit,
-    onSelectCity: (City) -> Unit
+    onSelectCity: (City) -> Unit,
+    onSetFavorite: (City, Boolean) -> Unit
 ) {
     val lavender = Color(0xFFE9D5FF)
-    val panel = Color.White.copy(alpha = 0.12f)
+    val favoriteIds = state.favorites.map { it.id }.toSet()
 
     LazyColumn(
         modifier = Modifier
@@ -88,68 +90,118 @@ fun CitiesScreen(
             }
         }
 
-        items(state.cities, key = { it.id }) { city ->
-            Card(
-                onClick = { onSelectCity(city) },
-                colors = CardDefaults.cardColors(
-                    containerColor = panel
+        state.favoritesError?.let { error ->
+            item {
+                Text(error, color = Color(0xFFFFB4AB))
+            }
+        }
+
+        if (state.searchQuery.isNotBlank()) {
+            items(
+                state.cities,
+                key = { "search-${it.id}" }
+            ) { city ->
+                val isFavorite = city.id in favoriteIds
+
+                FavoriteCityCard(
+                    city = city,
+                    isFavorite = isFavorite,
+                    onSelect = { onSelectCity(city) },
+                    onToggleFavorite = {
+                        onSetFavorite(city, !isFavorite)
+                    }
                 )
-            ) {
-                Column(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp)
+            }
+        } else {
+            state.selectedCity?.let { city ->
+                item {
+                    Text(
+                        "Selected city",
+                        color = lavender,
+                        fontSize = 14.sp
+                    )
+
+                    Spacer(Modifier.height(10.dp))
+
+                    val isFavorite = city.id in favoriteIds
+
+                    FavoriteCityCard(
+                        city = city,
+                        isFavorite = isFavorite,
+                        onSelect = { onSelectCity(city) },
+                        onToggleFavorite = {
+                            onSetFavorite(city, !isFavorite)
+                        }
+                    )
+                }
+            }
+
+            item {
+                Spacer(Modifier.height(8.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        city.name,
+                        "My favorites",
                         color = Color.White,
+                        fontSize = 20.sp,
                         fontWeight = FontWeight.Bold
                     )
 
                     Text(
-                        listOfNotNull(city.region, city.country)
-                            .joinToString(", "),
-                        color = lavender
+                        "${state.favorites.size} cities",
+                        color = lavender,
+                        fontSize = 13.sp
                     )
                 }
             }
-        }
 
-        state.selectedCity?.let { city ->
-            item {
-                Text(
-                    "Selected city",
-                    color = lavender,
-                    fontSize = 16.sp
-                )
-
-                Spacer(Modifier.height(10.dp))
-
-                Card(
-                    onClick = { onSelectCity(city) },
-                    colors = CardDefaults.cardColors(
-                        containerColor = panel
-                    )
-                ) {
+            if (state.favoritesLoading) {
+                item {
+                    CircularProgressIndicator(color = lavender)
+                }
+            } else if (state.favorites.isEmpty()) {
+                item {
                     Column(
-                        Modifier
+                        modifier = Modifier
                             .fillMaxWidth()
+                            .background(
+                                Color.White.copy(alpha = 0.12f),
+                                RoundedCornerShape(18.dp)
+                            )
                             .padding(20.dp)
                     ) {
                         Text(
-                            city.name,
+                            "No favorites yet",
                             color = Color.White,
-                            fontSize = 22.sp,
                             fontWeight = FontWeight.Bold
                         )
 
+                        Spacer(Modifier.height(8.dp))
+
                         Text(
-                            listOfNotNull(city.region, city.country)
-                                .joinToString(", "),
-                            color = lavender
+                            "Search for a city and tap the heart to save it.",
+                            color = lavender,
+                            fontSize = 14.sp
                         )
                     }
                 }
+            }
+
+            items(
+                state.favorites,
+                key = { "favorite-${it.id}" }
+            ) { city ->
+                FavoriteCityCard(
+                    city = city,
+                    isFavorite = true,
+                    onSelect = { onSelectCity(city) },
+                    onToggleFavorite = {
+                        onSetFavorite(city, false)
+                    }
+                )
             }
         }
     }

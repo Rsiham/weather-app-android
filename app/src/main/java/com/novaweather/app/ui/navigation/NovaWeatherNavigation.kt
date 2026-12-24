@@ -103,6 +103,7 @@ fun NovaWeatherNavigation(viewModel: WeatherViewModel) {
                 CitiesScreen(
                     state = state,
                     onSearch = viewModel::onSearchQueryChange,
+                    onSetFavorite = viewModel::setFavorite,
                     onSelectCity = { city ->
                         viewModel.selectCity(city)
 

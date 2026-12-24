@@ -1,6 +1,11 @@
 package com.novaweather.app.ui.viewmodel
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import com.novaweather.app.data.local.NovaWeatherDatabase
+import com.novaweather.app.data.repository.FavoritesRepository
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.collect
 import androidx.lifecycle.viewModelScope
 import com.novaweather.app.data.repository.WeatherRepository
 import com.novaweather.app.domain.model.City
@@ -13,8 +18,15 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class WeatherViewModel(
-    private val repository: WeatherRepository = WeatherRepository()
-) : ViewModel() {
+    application: Application
+) : AndroidViewModel(application) {
+
+    private val repository = WeatherRepository()
+
+    private val favoritesRepository = FavoritesRepository(
+        NovaWeatherDatabase.getInstance(application)
+            .favoriteCityDao()
+    )
 
     private val _uiState = MutableStateFlow(WeatherUiState())
     val uiState = _uiState.asStateFlow()
@@ -23,6 +35,8 @@ class WeatherViewModel(
     private var weatherJob: Job? = null
 
     init {
+        observeFavorites()
+
         selectCity(
             City(
                 id = 6077243L,
@@ -33,6 +47,55 @@ class WeatherViewModel(
                 region = "Quebec"
             )
         )
+    }
+
+    private fun observeFavorites() {
+        viewModelScope.launch {
+            favoritesRepository.favorites
+                .catch { error ->
+                    if (error is CancellationException) throw error
+
+                    _uiState.update {
+                        it.copy(
+                            favoritesLoading = false,
+                            favoritesError = "Unable to load favorites."
+                        )
+                    }
+                }
+                .collect { cities ->
+                    _uiState.update {
+                        it.copy(
+                            favorites = cities,
+                            favoritesLoading = false,
+                            favoritesError = null
+                        )
+                    }
+                }
+        }
+    }
+
+    fun setFavorite(city: City, isFavorite: Boolean) {
+        viewModelScope.launch {
+            try {
+                if (isFavorite) {
+                    favoritesRepository.addFavorite(city)
+                } else {
+                    favoritesRepository.removeFavorite(city.id)
+                }
+
+                _uiState.update {
+                    it.copy(favoritesError = null)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _uiState.update {
+                    it.copy(
+                        favoritesError = "Unable to update favorites."
+                    )
+                }
+            }
+        }
     }
 
     fun onSearchQueryChange(query: String) {
