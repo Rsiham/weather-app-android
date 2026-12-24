@@ -20,6 +20,7 @@ import com.novaweather.app.domain.model.WeatherCondition
 import com.novaweather.app.ui.viewmodel.WeatherUiState
 import com.novaweather.app.ui.theme.WeatherPaletteProvider
 import kotlin.math.roundToInt
+import com.novaweather.app.domain.model.TemperatureFormatter
 
 private val Lavender = Color(0xFFE9D5FF)
 private val Panel = Color.White.copy(alpha = 0.12f)
@@ -180,7 +181,10 @@ fun WeatherScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            "${weather.temperature.roundToInt()}°",
+                            TemperatureFormatter.format(
+                                weather.temperature,
+                                state.preferences.temperatureUnit
+                            ),
                             fontSize = 76.sp,
                             color = Color.White,
                             fontWeight = FontWeight.Light
@@ -199,7 +203,7 @@ fun WeatherScreen(
                     )
 
                     Text(
-                        "Feels like ${weather.feelsLike.roundToInt()}°C",
+                        "Feels like " + TemperatureFormatter.format(weather.feelsLike, state.preferences.temperatureUnit),
                         color = Lavender
                     )
                 }

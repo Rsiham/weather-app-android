@@ -20,7 +20,7 @@ import com.novaweather.app.ui.components.HourlyForecastChart
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
-import kotlin.math.roundToInt
+import com.novaweather.app.domain.model.TemperatureFormatter
 
 @Composable
 fun ForecastScreen(
@@ -71,7 +71,8 @@ fun ForecastScreen(
 
             item {
                 HourlyForecastChart(
-                    forecast = weather.hourlyForecast
+                    forecast = weather.hourlyForecast,
+                    temperatureUnit = state.preferences.temperatureUnit
                 )
             }
 
@@ -125,12 +126,12 @@ fun ForecastScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            "Min ${day.minTemperature.roundToInt()}°C",
+                            "Min " + TemperatureFormatter.format(day.minTemperature, state.preferences.temperatureUnit),
                             color = lavender
                         )
 
                         Text(
-                            "Max ${day.maxTemperature.roundToInt()}°C",
+                            "Max " + TemperatureFormatter.format(day.maxTemperature, state.preferences.temperatureUnit),
                             color = Color.White,
                             fontWeight = FontWeight.Bold
                         )

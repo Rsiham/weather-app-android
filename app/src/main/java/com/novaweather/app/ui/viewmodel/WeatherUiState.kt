@@ -2,6 +2,7 @@ package com.novaweather.app.ui.viewmodel
 
 import com.novaweather.app.domain.model.City
 import com.novaweather.app.domain.model.Weather
+import com.novaweather.app.domain.model.UserPreferences
 
 data class WeatherUiState(
     val searchQuery: String = "",
@@ -16,5 +17,7 @@ data class WeatherUiState(
     val favoritesLoading: Boolean = true,
     val favoritesError: String? = null,
     val isLocating: Boolean = false,
-    val locationError: String? = null
+    val locationError: String? = null,
+    val preferences: UserPreferences = UserPreferences(),
+    val preferencesError: String? = null
 )

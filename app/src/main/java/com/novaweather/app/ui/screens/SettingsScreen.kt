@@ -12,9 +12,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.novaweather.app.domain.model.TemperatureUnit
+import com.novaweather.app.domain.model.TemperatureFormatter
+import com.novaweather.app.ui.viewmodel.WeatherUiState
 
 @Composable
-fun SettingsScreen() {
+fun SettingsScreen(
+    state: WeatherUiState,
+    onTemperatureUnitChange: (TemperatureUnit) -> Unit
+) {
 
     val lavender = Color(0xFFE9D5FF)
 
@@ -50,7 +56,66 @@ fun SettingsScreen() {
         }
 
         item {
-            SettingsRow("Temperature unit", "Celsius")
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(
+                        Color.White.copy(alpha = 0.12f),
+                        RoundedCornerShape(16.dp)
+                    )
+                    .padding(18.dp)
+            ) {
+                Text(
+                    "Temperature unit",
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold
+                )
+
+                Spacer(Modifier.height(12.dp))
+
+                Row(
+                    horizontalArrangement =
+                        Arrangement.spacedBy(8.dp)
+                ) {
+                    TemperatureUnit.entries.forEach { unit ->
+                        FilterChip(
+                            selected =
+                                state.preferences.temperatureUnit == unit,
+                            onClick = {
+                                onTemperatureUnitChange(unit)
+                            },
+                            label = {
+                                Text(
+                                    if (unit == TemperatureUnit.CELSIUS)
+                                        "Celsius °C"
+                                    else
+                                        "Fahrenheit °F"
+                                )
+                            }
+                        )
+                    }
+                }
+
+                Spacer(Modifier.height(8.dp))
+
+                Text("Preview", color = lavender)
+
+                Text(
+                    TemperatureFormatter.format(
+                        10.0,
+                        state.preferences.temperatureUnit
+                    ),
+                    color = Color(0xFFFFD166),
+                    fontSize = 26.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+
+        state.preferencesError?.let { error ->
+            item {
+                Text(error, color = Color(0xFFFFB4AB))
+            }
         }
 
         item {

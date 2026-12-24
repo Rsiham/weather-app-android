@@ -20,11 +20,13 @@ import androidx.compose.ui.unit.sp
 import com.novaweather.app.domain.model.HourlyForecast
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
-import kotlin.math.roundToInt
+import com.novaweather.app.domain.model.TemperatureUnit
+import com.novaweather.app.domain.model.TemperatureFormatter
 
 @Composable
 fun HourlyForecastChart(
-    forecast: List<HourlyForecast>
+    forecast: List<HourlyForecast>,
+    temperatureUnit: TemperatureUnit = TemperatureUnit.CELSIUS
 ) {
     if (forecast.isEmpty()) return
 
@@ -143,7 +145,7 @@ fun HourlyForecastChart(
                             androidx.compose.ui.Alignment.CenterHorizontally
                     ) {
                         Text(
-                            "${hour.temperature.roundToInt()}°C",
+                            TemperatureFormatter.format(hour.temperature, temperatureUnit),
                             color = Color.White,
                             fontWeight = FontWeight.Bold
                         )

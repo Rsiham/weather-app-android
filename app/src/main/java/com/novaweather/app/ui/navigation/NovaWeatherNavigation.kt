@@ -152,7 +152,11 @@ fun NovaWeatherNavigation(viewModel: WeatherViewModel) {
             }
 
             composable(Screen.SETTINGS.route) {
-                SettingsScreen()
+                SettingsScreen(
+                    state = state,
+                    onTemperatureUnitChange =
+                        viewModel::setTemperatureUnit
+                )
             }
         }
     }

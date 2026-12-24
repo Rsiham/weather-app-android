@@ -1,6 +1,8 @@
 package com.novaweather.app.ui.viewmodel
 
 import android.app.Application
+import com.novaweather.app.data.repository.PreferencesRepository
+import com.novaweather.app.domain.model.TemperatureUnit
 import androidx.lifecycle.AndroidViewModel
 import com.novaweather.app.data.local.NovaWeatherDatabase
 import com.novaweather.app.data.repository.FavoritesRepository
@@ -24,6 +26,9 @@ class WeatherViewModel(
 
     private val repository = WeatherRepository()
 
+    private val preferencesRepository =
+        PreferencesRepository(application)
+
     private val locationRepository =
         LocationRepository(application)
 
@@ -41,6 +46,7 @@ class WeatherViewModel(
 
     init {
         observeFavorites()
+        observePreferences()
 
         selectCity(
             City(
@@ -52,6 +58,48 @@ class WeatherViewModel(
                 region = "Quebec"
             )
         )
+    }
+
+    private fun observePreferences() {
+        viewModelScope.launch {
+            preferencesRepository.preferences
+                .catch { error ->
+                    if (error is CancellationException) throw error
+
+                    _uiState.update {
+                        it.copy(
+                            preferencesError =
+                                "Unable to load preferences."
+                        )
+                    }
+                }
+                .collect { preferences ->
+                    _uiState.update {
+                        it.copy(preferences = preferences)
+                    }
+                }
+        }
+    }
+
+    fun setTemperatureUnit(unit: TemperatureUnit) {
+        viewModelScope.launch {
+            try {
+                preferencesRepository.setTemperatureUnit(unit)
+
+                _uiState.update {
+                    it.copy(preferencesError = null)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _uiState.update {
+                    it.copy(
+                        preferencesError =
+                            "Unable to save preferences."
+                    )
+                }
+            }
+        }
     }
 
     private fun observeFavorites() {
