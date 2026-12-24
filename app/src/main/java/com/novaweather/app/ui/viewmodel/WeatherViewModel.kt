@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collect
 import androidx.lifecycle.viewModelScope
 import com.novaweather.app.data.repository.WeatherRepository
+import com.novaweather.app.data.repository.LocationRepository
 import com.novaweather.app.domain.model.City
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -23,6 +24,9 @@ class WeatherViewModel(
 
     private val repository = WeatherRepository()
 
+    private val locationRepository =
+        LocationRepository(application)
+
     private val favoritesRepository = FavoritesRepository(
         NovaWeatherDatabase.getInstance(application)
             .favoriteCityDao()
@@ -33,6 +37,7 @@ class WeatherViewModel(
 
     private var searchJob: Job? = null
     private var weatherJob: Job? = null
+    private var locationJob: Job? = null
 
     init {
         observeFavorites()
@@ -75,6 +80,8 @@ class WeatherViewModel(
     }
 
     fun setFavorite(city: City, isFavorite: Boolean) {
+        if (city.id == -1L) return
+
         viewModelScope.launch {
             try {
                 if (isFavorite) {
@@ -139,12 +146,58 @@ class WeatherViewModel(
         }
     }
 
+    fun useCurrentLocation() {
+        locationJob?.cancel()
+
+        _uiState.update {
+            it.copy(
+                isLocating = true,
+                locationError = null
+            )
+        }
+
+        locationJob = viewModelScope.launch {
+            try {
+                val city = locationRepository.getCurrentCity()
+
+                locationJob = null
+                selectCity(city)
+
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _uiState.update {
+                    it.copy(
+                        isLocating = false,
+                        locationError =
+                            "Location unavailable. Enable location or search for a city."
+                    )
+                }
+            }
+        }
+    }
+
+    fun onLocationPermissionDenied() {
+        _uiState.update {
+            it.copy(
+                isLocating = false,
+                locationError =
+                    "Location permission denied. You can search for a city instead."
+            )
+        }
+    }
+
     fun selectCity(city: City) {
+        locationJob?.cancel()
+        locationJob = null
+
         searchJob?.cancel()
 
         _uiState.update {
             it.copy(
                 selectedCity = city,
+                isLocating = false,
+                locationError = null,
                 searchQuery = "",
                 cities = emptyList(),
                 isSearching = false,

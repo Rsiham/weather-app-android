@@ -1,5 +1,11 @@
 package com.novaweather.app.ui.navigation
 
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -20,6 +26,33 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 fun NovaWeatherNavigation(viewModel: WeatherViewModel) {
 
     val navController = rememberNavController()
+    val context = LocalContext.current
+
+    val locationPermissionLauncher =
+        rememberLauncherForActivityResult(
+            ActivityResultContracts.RequestPermission()
+        ) { granted ->
+            if (granted) {
+                viewModel.useCurrentLocation()
+            } else {
+                viewModel.onLocationPermissionDenied()
+            }
+        }
+
+    val requestLocation: () -> Unit = {
+        val granted = ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.ACCESS_COARSE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
+
+        if (granted) {
+            viewModel.useCurrentLocation()
+        } else {
+            locationPermissionLauncher.launch(
+                Manifest.permission.ACCESS_COARSE_LOCATION
+            )
+        }
+    }
 
     val backStackEntry by
         navController.currentBackStackEntryAsState()
@@ -88,7 +121,8 @@ fun NovaWeatherNavigation(viewModel: WeatherViewModel) {
             composable(Screen.HOME.route) {
                 WeatherScreen(
                     state = state,
-                    onRefresh = viewModel::refresh
+                    onRefresh = viewModel::refresh,
+                    onUseLocation = requestLocation
                 )
             }
 

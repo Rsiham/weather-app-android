@@ -27,7 +27,8 @@ private val Panel = Color.White.copy(alpha = 0.12f)
 @Composable
 fun WeatherScreen(
     state: WeatherUiState,
-    onRefresh: () -> Unit
+    onRefresh: () -> Unit,
+    onUseLocation: () -> Unit
 ) {
     val palette = WeatherPaletteProvider.getPalette(
         weatherCode = state.weather?.weatherCode ?: 0,
@@ -83,6 +84,40 @@ fun WeatherScreen(
                 TextButton(onClick = onRefresh) {
                     Text("Refresh", color = animatedAccent)
                 }
+            }
+        }
+
+        item {
+            Button(
+                onClick = onUseLocation,
+                enabled = !state.isLocating,
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF6842A9),
+                    contentColor = Color.White
+                )
+            ) {
+                if (state.isLocating) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(18.dp),
+                        color = Color.White,
+                        strokeWidth = 2.dp
+                    )
+                    Spacer(Modifier.width(10.dp))
+                    Text("Finding your location...")
+                } else {
+                    Text("◎  Use my location")
+                }
+            }
+        }
+
+        state.locationError?.let { error ->
+            item {
+                Text(
+                    error,
+                    color = Color(0xFFFFD6D6),
+                    fontSize = 13.sp
+                )
             }
         }
 

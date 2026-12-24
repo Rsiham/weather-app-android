@@ -59,6 +59,7 @@ fun FavoriteCityCard(
                 )
             }
 
+            if (city.id != -1L) {
             IconButton(
                 onClick = onToggleFavorite,
                 modifier = Modifier.semantics {
@@ -76,6 +77,7 @@ fun FavoriteCityCard(
                     else lavender,
                     fontSize = 28.sp
                 )
+            }
             }
         }
     }

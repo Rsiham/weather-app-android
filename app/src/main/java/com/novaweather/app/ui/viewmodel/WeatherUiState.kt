@@ -14,5 +14,7 @@ data class WeatherUiState(
     val searchError: String? = null,
     val favorites: List<City> = emptyList(),
     val favoritesLoading: Boolean = true,
-    val favoritesError: String? = null
+    val favoritesError: String? = null,
+    val isLocating: Boolean = false,
+    val locationError: String? = null
 )
