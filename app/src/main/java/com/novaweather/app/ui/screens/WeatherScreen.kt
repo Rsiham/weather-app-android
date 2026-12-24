@@ -6,6 +6,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -15,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.novaweather.app.domain.model.WeatherCondition
 import com.novaweather.app.ui.viewmodel.WeatherUiState
+import com.novaweather.app.ui.theme.WeatherPaletteProvider
 import kotlin.math.roundToInt
 
 private val Lavender = Color(0xFFE9D5FF)
@@ -25,12 +29,38 @@ fun WeatherScreen(
     state: WeatherUiState,
     onRefresh: () -> Unit
 ) {
+    val palette = WeatherPaletteProvider.getPalette(
+        weatherCode = state.weather?.weatherCode ?: 0,
+        isDay = state.weather?.isDay ?: false
+    )
+
+    val animatedTop by animateColorAsState(
+        targetValue = palette.top,
+        animationSpec = tween(durationMillis = 800),
+        label = "weatherTop"
+    )
+
+    val animatedBottom by animateColorAsState(
+        targetValue = palette.bottom,
+        animationSpec = tween(durationMillis = 800),
+        label = "weatherBottom"
+    )
+
+    val animatedAccent by animateColorAsState(
+        targetValue = palette.accent,
+        animationSpec = tween(durationMillis = 800),
+        label = "weatherAccent"
+    )
+
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
             .background(
                 Brush.verticalGradient(
-                    listOf(Color(0xFF241344), Color(0xFF6842AD))
+                    listOf(
+                        animatedTop,
+                        animatedBottom
+                    )
                 )
             )
             .safeDrawingPadding(),
@@ -51,7 +81,7 @@ fun WeatherScreen(
                 )
 
                 TextButton(onClick = onRefresh) {
-                    Text("Refresh", color = Lavender)
+                    Text("Refresh", color = animatedAccent)
                 }
             }
         }
@@ -86,8 +116,8 @@ fun WeatherScreen(
                         .background(
                             Brush.linearGradient(
                                 listOf(
-                                    Color(0xFF8055CF),
-                                    Color(0xFF543491)
+                                    animatedTop,
+                                    animatedTop.copy(alpha = 0.85f)
                                 )
                             ),
                             RoundedCornerShape(24.dp)
