@@ -24,20 +24,22 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class WeatherViewModel(
-    application: Application
+    application: Application,
+    private val repository: WeatherRepository,
+    private val preferencesRepository: PreferencesRepository,
+    private val locationRepository: LocationRepository,
+    private val favoritesRepository: FavoritesRepository
 ) : AndroidViewModel(application) {
 
-    private val repository = WeatherRepository()
-
-    private val preferencesRepository =
-        PreferencesRepository(application)
-
-    private val locationRepository =
-        LocationRepository(application)
-
-    private val favoritesRepository = FavoritesRepository(
-        NovaWeatherDatabase.getInstance(application)
-            .favoriteCityDao()
+    constructor(application: Application) : this(
+        application = application,
+        repository = WeatherRepository(),
+        preferencesRepository = PreferencesRepository(application),
+        locationRepository = LocationRepository(application),
+        favoritesRepository = FavoritesRepository(
+            NovaWeatherDatabase.getInstance(application)
+                .favoriteCityDao()
+        )
     )
 
     private val _uiState = MutableStateFlow(WeatherUiState())
