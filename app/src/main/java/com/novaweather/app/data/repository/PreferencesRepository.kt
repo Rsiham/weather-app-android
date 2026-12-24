@@ -1,6 +1,7 @@
 package com.novaweather.app.data.repository
 
 import android.content.Context
+import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.*
 import androidx.datastore.preferences.preferencesDataStore
 import com.novaweather.app.domain.model.*
@@ -12,10 +13,13 @@ import java.io.IOException
 private val Context.settingsDataStore by
     preferencesDataStore(name = "novaweather_settings")
 
-class PreferencesRepository(context: Context) {
+class PreferencesRepository(
+    private val dataStore: DataStore<Preferences>
+) {
 
-    private val dataStore =
+    constructor(context: Context) : this(
         context.applicationContext.settingsDataStore
+    )
 
     private object Keys {
         val TEMPERATURE_UNIT =
