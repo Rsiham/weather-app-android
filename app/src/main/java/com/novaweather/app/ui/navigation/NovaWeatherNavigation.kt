@@ -9,6 +9,8 @@ import androidx.core.content.ContextCompat
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.res.stringResource
+import com.novaweather.app.R
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -94,7 +96,16 @@ fun NovaWeatherNavigation(viewModel: WeatherViewModel) {
                         },
 
                         label = {
-                            Text(screen.label)
+                            Text(
+                                stringResource(
+                                    when (screen) {
+                                        Screen.HOME -> R.string.nav_home
+                                        Screen.FORECAST -> R.string.nav_forecast
+                                        Screen.CITIES -> R.string.nav_cities
+                                        Screen.SETTINGS -> R.string.nav_settings
+                                    }
+                                )
+                            )
                         },
 
                         colors = NavigationBarItemDefaults.colors(
@@ -155,7 +166,8 @@ fun NovaWeatherNavigation(viewModel: WeatherViewModel) {
                 SettingsScreen(
                     state = state,
                     onTemperatureUnitChange =
-                        viewModel::setTemperatureUnit
+                        viewModel::setTemperatureUnit,
+                    onLanguageChange = viewModel::setLanguage
                 )
             }
         }

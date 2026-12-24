@@ -4,7 +4,13 @@ import android.os.Bundle
 import android.graphics.Color
 import androidx.activity.SystemBarStyle
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import androidx.activity.ComponentActivity
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
+import com.novaweather.app.domain.model.AppLanguage
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -12,7 +18,7 @@ import com.novaweather.app.ui.navigation.NovaWeatherNavigation
 import com.novaweather.app.ui.theme.NovaWeatherTheme
 import com.novaweather.app.ui.viewmodel.WeatherViewModel
 
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -24,8 +30,25 @@ class MainActivity : ComponentActivity() {
         )
 
         setContent {
+            val viewModel: WeatherViewModel = viewModel()
+            val state by viewModel.uiState.collectAsStateWithLifecycle()
+
+            LaunchedEffect(state.preferencesLoaded, state.preferences.language) {
+                if (state.preferencesLoaded) {
+                    val tag = when (state.preferences.language) {
+                        AppLanguage.ENGLISH -> "en"
+                        AppLanguage.FRENCH -> "fr"
+                    }
+
+                    val locales = LocaleListCompat.forLanguageTags(tag)
+
+                    if (AppCompatDelegate.getApplicationLocales() != locales) {
+                        AppCompatDelegate.setApplicationLocales(locales)
+                    }
+                }
+            }
+
             NovaWeatherTheme {
-                val viewModel: WeatherViewModel = viewModel()
                 NovaWeatherNavigation(viewModel)
             }
         }

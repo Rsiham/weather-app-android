@@ -6,6 +6,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.novaweather.app.R
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -13,13 +15,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.novaweather.app.domain.model.TemperatureUnit
+import com.novaweather.app.domain.model.AppLanguage
 import com.novaweather.app.domain.model.TemperatureFormatter
 import com.novaweather.app.ui.viewmodel.WeatherUiState
 
 @Composable
 fun SettingsScreen(
     state: WeatherUiState,
-    onTemperatureUnitChange: (TemperatureUnit) -> Unit
+    onTemperatureUnitChange: (TemperatureUnit) -> Unit,
+    onLanguageChange: (AppLanguage) -> Unit
 ) {
 
     val lavender = Color(0xFFE9D5FF)
@@ -40,7 +44,7 @@ fun SettingsScreen(
     ) {
         item {
             Text(
-                "Settings",
+                stringResource(R.string.nav_settings),
                 color = Color.White,
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold
@@ -49,7 +53,7 @@ fun SettingsScreen(
 
         item {
             Text(
-                "PERSONALIZATION",
+                stringResource(R.string.personalization),
                 color = lavender,
                 fontSize = 13.sp
             )
@@ -66,7 +70,7 @@ fun SettingsScreen(
                     .padding(18.dp)
             ) {
                 Text(
-                    "Temperature unit",
+                    stringResource(R.string.temperature_unit),
                     color = Color.White,
                     fontWeight = FontWeight.Bold
                 )
@@ -87,9 +91,9 @@ fun SettingsScreen(
                             label = {
                                 Text(
                                     if (unit == TemperatureUnit.CELSIUS)
-                                        "Celsius °C"
+                                        stringResource(R.string.unit_celsius)
                                     else
-                                        "Fahrenheit °F"
+                                        stringResource(R.string.unit_fahrenheit)
                                 )
                             }
                         )
@@ -98,7 +102,7 @@ fun SettingsScreen(
 
                 Spacer(Modifier.height(8.dp))
 
-                Text("Preview", color = lavender)
+                Text(stringResource(R.string.preview), color = lavender)
 
                 Text(
                     TemperatureFormatter.format(
@@ -114,41 +118,76 @@ fun SettingsScreen(
 
         state.preferencesError?.let { error ->
             item {
-                Text(error, color = Color(0xFFFFB4AB))
+                Text(stringResource(error), color = Color(0xFFFFB4AB))
             }
         }
 
         item {
-            SettingsRow("Language", "English")
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(
+                        Color.White.copy(alpha = 0.12f),
+                        RoundedCornerShape(16.dp)
+                    )
+                    .padding(18.dp)
+            ) {
+                Text(
+                    stringResource(R.string.language),
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold
+                )
+
+                Spacer(Modifier.height(12.dp))
+
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    AppLanguage.entries.forEach { language ->
+                        FilterChip(
+                            selected = state.preferences.language == language,
+                            onClick = { onLanguageChange(language) },
+                            label = {
+                                Text(
+                                    if (language == AppLanguage.ENGLISH)
+                                        "English"
+                                    else
+                                        "Français"
+                                )
+                            }
+                        )
+                    }
+                }
+            }
         }
 
         item {
-            SettingsRow("Appearance", "Dark")
+            SettingsRow(stringResource(R.string.appearance), stringResource(R.string.dark_theme))
         }
 
         item {
             Text(
-                "ABOUT",
+                stringResource(R.string.about),
                 color = lavender,
                 fontSize = 13.sp
             )
         }
 
         item {
-            SettingsRow("Application", "NovaWeather")
+            SettingsRow(stringResource(R.string.application), "NovaWeather")
         }
 
         item {
-            SettingsRow("Version", "1.0")
+            SettingsRow(stringResource(R.string.version), "1.0")
         }
 
         item {
-            SettingsRow("Weather provider", "Open-Meteo")
+            SettingsRow(stringResource(R.string.weather_provider), "Open-Meteo")
         }
 
         item {
             Text(
-                "Your sky. Your day.",
+                stringResource(R.string.slogan),
                 color = lavender,
                 fontSize = 14.sp
             )

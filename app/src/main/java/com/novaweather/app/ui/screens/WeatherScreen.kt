@@ -6,6 +6,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.novaweather.app.R
 import androidx.compose.runtime.getValue
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -16,7 +18,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.novaweather.app.domain.model.WeatherCondition
+import com.novaweather.app.ui.components.localizedWeatherCondition
 import com.novaweather.app.ui.viewmodel.WeatherUiState
 import com.novaweather.app.ui.theme.WeatherPaletteProvider
 import kotlin.math.roundToInt
@@ -83,7 +85,7 @@ fun WeatherScreen(
                 )
 
                 TextButton(onClick = onRefresh) {
-                    Text("Refresh", color = animatedAccent)
+                    Text(stringResource(R.string.refresh), color = animatedAccent)
                 }
             }
         }
@@ -105,9 +107,9 @@ fun WeatherScreen(
                         strokeWidth = 2.dp
                     )
                     Spacer(Modifier.width(10.dp))
-                    Text("Finding your location...")
+                    Text(stringResource(R.string.finding_location))
                 } else {
-                    Text("◎  Use my location")
+                    Text(stringResource(R.string.use_location))
                 }
             }
         }
@@ -115,7 +117,7 @@ fun WeatherScreen(
         state.locationError?.let { error ->
             item {
                 Text(
-                    error,
+                    stringResource(error),
                     color = Color(0xFFFFD6D6),
                     fontSize = 13.sp
                 )
@@ -136,9 +138,9 @@ fun WeatherScreen(
         state.error?.let { error ->
             item {
                 Column {
-                    Text(error, color = Color.White)
+                    Text(stringResource(error), color = Color.White)
                     Button(onClick = onRefresh) {
-                        Text("Try again")
+                        Text(stringResource(R.string.try_again))
                     }
                 }
             }
@@ -197,13 +199,13 @@ fun WeatherScreen(
                     }
 
                     Text(
-                        WeatherCondition.description(weather.weatherCode),
+                        localizedWeatherCondition(weather.weatherCode),
                         color = Color.White,
                         fontSize = 19.sp
                     )
 
                     Text(
-                        "Feels like " + TemperatureFormatter.format(weather.feelsLike, state.preferences.temperatureUnit),
+                        stringResource(R.string.feels_like, TemperatureFormatter.format(weather.feelsLike, state.preferences.temperatureUnit)),
                         color = Lavender
                     )
                 }
@@ -215,13 +217,13 @@ fun WeatherScreen(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     WeatherMetric(
-                        "Humidity",
+                        stringResource(R.string.humidity),
                         "${weather.humidity}%",
                         Modifier.weight(1f)
                     )
 
                     WeatherMetric(
-                        "Wind speed",
+                        stringResource(R.string.wind_speed),
                         "${weather.windSpeed.roundToInt()} km/h",
                         Modifier.weight(1f)
                     )
@@ -230,7 +232,7 @@ fun WeatherScreen(
 
             item {
                 Text(
-                    "Weather data provided by Open-Meteo",
+                    stringResource(R.string.weather_provider_credit),
                     color = Lavender,
                     fontSize = 11.sp
                 )

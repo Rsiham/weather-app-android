@@ -7,6 +7,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.novaweather.app.R
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -14,12 +16,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.novaweather.app.domain.model.WeatherCondition
+import com.novaweather.app.ui.components.localizedWeatherCondition
 import com.novaweather.app.ui.viewmodel.WeatherUiState
 import com.novaweather.app.ui.components.HourlyForecastChart
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import androidx.compose.ui.platform.LocalConfiguration
+import java.time.format.FormatStyle
 import com.novaweather.app.domain.model.TemperatureFormatter
 
 @Composable
@@ -27,6 +31,8 @@ fun ForecastScreen(
     state: WeatherUiState,
     onRefresh: () -> Unit
 ) {
+    val locale = LocalConfiguration.current.locales[0]
+
     val lavender = Color(0xFFE9D5FF)
 
     LazyColumn(
@@ -45,7 +51,7 @@ fun ForecastScreen(
     ) {
         item {
             Text(
-                "Forecast",
+                stringResource(R.string.nav_forecast),
                 color = Color.White,
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold
@@ -60,9 +66,9 @@ fun ForecastScreen(
 
         state.error?.let { error ->
             item {
-                Text(error, color = Color.White)
+                Text(stringResource(error), color = Color.White)
                 TextButton(onClick = onRefresh) {
-                    Text("Try again", color = lavender)
+                    Text(stringResource(R.string.try_again), color = lavender)
                 }
             }
         }
@@ -84,7 +90,7 @@ fun ForecastScreen(
                 )
 
                 Text(
-                    "7-day forecast",
+                    stringResource(R.string.daily_forecast),
                     color = lavender
                 )
             }
@@ -101,10 +107,9 @@ fun ForecastScreen(
                 ) {
                     Text(
                         LocalDate.parse(day.date).format(
-                            DateTimeFormatter.ofPattern(
-                                "EEEE, MMM d",
-                                Locale.ENGLISH
-                            )
+                            DateTimeFormatter.ofLocalizedDate(
+                                FormatStyle.FULL
+                            ).withLocale(locale)
                         ),
                         color = Color.White,
                         fontWeight = FontWeight.Bold
@@ -113,7 +118,7 @@ fun ForecastScreen(
                     Spacer(Modifier.height(8.dp))
 
                     Text(
-                        WeatherCondition.description(day.weatherCode),
+                        localizedWeatherCondition(day.weatherCode),
                         color = lavender
                     )
 
@@ -126,12 +131,12 @@ fun ForecastScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            "Min " + TemperatureFormatter.format(day.minTemperature, state.preferences.temperatureUnit),
+                            stringResource(R.string.min_temperature, TemperatureFormatter.format(day.minTemperature, state.preferences.temperatureUnit)),
                             color = lavender
                         )
 
                         Text(
-                            "Max " + TemperatureFormatter.format(day.maxTemperature, state.preferences.temperatureUnit),
+                            stringResource(R.string.max_temperature, TemperatureFormatter.format(day.maxTemperature, state.preferences.temperatureUnit)),
                             color = Color.White,
                             fontWeight = FontWeight.Bold
                         )
@@ -141,7 +146,7 @@ fun ForecastScreen(
 
             item {
                 Text(
-                    "Weather data provided by Open-Meteo",
+                    stringResource(R.string.weather_provider_credit),
                     color = lavender,
                     fontSize = 11.sp
                 )

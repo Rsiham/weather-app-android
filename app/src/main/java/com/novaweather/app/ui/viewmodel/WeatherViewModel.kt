@@ -1,8 +1,10 @@
 package com.novaweather.app.ui.viewmodel
 
 import android.app.Application
+import com.novaweather.app.R
 import com.novaweather.app.data.repository.PreferencesRepository
 import com.novaweather.app.domain.model.TemperatureUnit
+import com.novaweather.app.domain.model.AppLanguage
 import androidx.lifecycle.AndroidViewModel
 import com.novaweather.app.data.local.NovaWeatherDatabase
 import com.novaweather.app.data.repository.FavoritesRepository
@@ -69,15 +71,39 @@ class WeatherViewModel(
                     _uiState.update {
                         it.copy(
                             preferencesError =
-                                "Unable to load preferences."
+                                R.string.error_preferences_load
                         )
                     }
                 }
                 .collect { preferences ->
                     _uiState.update {
-                        it.copy(preferences = preferences)
+                        it.copy(
+                            preferences = preferences,
+                            preferencesLoaded = true
+                        )
                     }
                 }
+        }
+    }
+
+    fun setLanguage(language: AppLanguage) {
+        viewModelScope.launch {
+            try {
+                preferencesRepository.setLanguage(language)
+
+                _uiState.update {
+                    it.copy(preferencesError = null)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _uiState.update {
+                    it.copy(
+                        preferencesError =
+                            R.string.error_preferences_save
+                    )
+                }
+            }
         }
     }
 
@@ -95,7 +121,7 @@ class WeatherViewModel(
                 _uiState.update {
                     it.copy(
                         preferencesError =
-                            "Unable to save preferences."
+                            R.string.error_preferences_save
                     )
                 }
             }
@@ -111,7 +137,7 @@ class WeatherViewModel(
                     _uiState.update {
                         it.copy(
                             favoritesLoading = false,
-                            favoritesError = "Unable to load favorites."
+                            favoritesError = R.string.error_favorites_load
                         )
                     }
                 }
@@ -146,7 +172,7 @@ class WeatherViewModel(
             } catch (e: Exception) {
                 _uiState.update {
                     it.copy(
-                        favoritesError = "Unable to update favorites."
+                        favoritesError = R.string.error_favorites_save
                     )
                 }
             }
@@ -178,7 +204,7 @@ class WeatherViewModel(
                         cities = cities,
                         isSearching = false,
                         searchError = if (cities.isEmpty())
-                            "No cities found" else null
+                            R.string.error_no_cities else null
                     )
                 }
             } catch (e: CancellationException) {
@@ -187,7 +213,7 @@ class WeatherViewModel(
                 _uiState.update {
                     it.copy(
                         isSearching = false,
-                        searchError = "Unable to search cities. Try again."
+                        searchError = R.string.error_search
                     )
                 }
             }
@@ -218,7 +244,7 @@ class WeatherViewModel(
                     it.copy(
                         isLocating = false,
                         locationError =
-                            "Location unavailable. Enable location or search for a city."
+                            R.string.error_location
                     )
                 }
             }
@@ -230,7 +256,7 @@ class WeatherViewModel(
             it.copy(
                 isLocating = false,
                 locationError =
-                    "Location permission denied. You can search for a city instead."
+                    R.string.error_permission
             )
         }
     }
@@ -286,7 +312,7 @@ class WeatherViewModel(
                 _uiState.update {
                     it.copy(
                         isLoading = false,
-                        error = "Unable to load weather. Please try again."
+                        error = R.string.error_weather
                     )
                 }
             }

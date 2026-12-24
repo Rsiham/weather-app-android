@@ -8,6 +8,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.novaweather.app.R
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -51,14 +53,14 @@ fun HourlyForecastChart(
             .padding(16.dp)
     ) {
         Text(
-            "Hourly forecast",
+            stringResource(R.string.hourly_forecast),
             color = Color.White,
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold
         )
 
         Text(
-            "Next 24 hours",
+            stringResource(R.string.next_24_hours),
             color = lavender,
             fontSize = 13.sp
         )

@@ -11,13 +11,14 @@ data class WeatherUiState(
     val weather: Weather? = null,
     val isLoading: Boolean = false,
     val isSearching: Boolean = false,
-    val error: String? = null,
-    val searchError: String? = null,
+    val error: Int? = null,
+    val searchError: Int? = null,
     val favorites: List<City> = emptyList(),
     val favoritesLoading: Boolean = true,
-    val favoritesError: String? = null,
+    val favoritesError: Int? = null,
     val isLocating: Boolean = false,
-    val locationError: String? = null,
+    val locationError: Int? = null,
     val preferences: UserPreferences = UserPreferences(),
-    val preferencesError: String? = null
+    val preferencesError: Int? = null,
+    val preferencesLoaded: Boolean = false
 )

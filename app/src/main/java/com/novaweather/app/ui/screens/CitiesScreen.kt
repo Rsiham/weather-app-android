@@ -7,6 +7,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.novaweather.app.R
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -43,14 +45,14 @@ fun CitiesScreen(
     ) {
         item {
             Text(
-                "Cities",
+                stringResource(R.string.nav_cities),
                 color = Color.White,
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold
             )
 
             Text(
-                "Find your next destination",
+                stringResource(R.string.find_destination),
                 color = lavender
             )
         }
@@ -60,7 +62,7 @@ fun CitiesScreen(
                 value = state.searchQuery,
                 onValueChange = onSearch,
                 placeholder = {
-                    Text("Search a city...", color = lavender)
+                    Text(stringResource(R.string.search_city), color = lavender)
                 },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
@@ -86,13 +88,13 @@ fun CitiesScreen(
 
         state.searchError?.let { error ->
             item {
-                Text(error, color = lavender)
+                Text(stringResource(error), color = lavender)
             }
         }
 
         state.favoritesError?.let { error ->
             item {
-                Text(error, color = Color(0xFFFFB4AB))
+                Text(stringResource(error), color = Color(0xFFFFB4AB))
             }
         }
 
@@ -116,7 +118,7 @@ fun CitiesScreen(
             state.selectedCity?.let { city ->
                 item {
                     Text(
-                        "Selected city",
+                        stringResource(R.string.selected_city),
                         color = lavender,
                         fontSize = 14.sp
                     )
@@ -144,7 +146,7 @@ fun CitiesScreen(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
-                        "My favorites",
+                        stringResource(R.string.my_favorites),
                         color = Color.White,
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold
@@ -174,7 +176,7 @@ fun CitiesScreen(
                             .padding(20.dp)
                     ) {
                         Text(
-                            "No favorites yet",
+                            stringResource(R.string.no_favorites),
                             color = Color.White,
                             fontWeight = FontWeight.Bold
                         )
@@ -182,7 +184,7 @@ fun CitiesScreen(
                         Spacer(Modifier.height(8.dp))
 
                         Text(
-                            "Search for a city and tap the heart to save it.",
+                            stringResource(R.string.favorites_hint),
                             color = lavender,
                             fontSize = 14.sp
                         )
