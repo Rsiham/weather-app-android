@@ -18,7 +18,8 @@ data class CityDto(
 data class WeatherResponse(
     val timezone: String,
     val current: CurrentWeatherDto,
-    val daily: DailyWeatherDto
+    val daily: DailyWeatherDto,
+    val hourly: HourlyWeatherDto? = null
 )
 
 data class CurrentWeatherDto(
@@ -57,4 +58,21 @@ data class DailyWeatherDto(
 
     @SerializedName("precipitation_probability_max")
     val precipitationProbability: List<Int?>
+)
+
+
+data class HourlyWeatherDto(
+    val time: List<String>,
+
+    @SerializedName("temperature_2m")
+    val temperature: List<Double?>,
+
+    @SerializedName("weather_code")
+    val weatherCode: List<Int?>,
+
+    @SerializedName("precipitation_probability")
+    val precipitationProbability: List<Int?>,
+
+    @SerializedName("is_day")
+    val isDay: List<Int?>
 )

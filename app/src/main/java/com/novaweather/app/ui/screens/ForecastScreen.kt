@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.novaweather.app.domain.model.WeatherCondition
 import com.novaweather.app.ui.viewmodel.WeatherUiState
+import com.novaweather.app.ui.components.HourlyForecastChart
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -67,6 +68,13 @@ fun ForecastScreen(
         }
 
         state.weather?.let { weather ->
+
+            item {
+                HourlyForecastChart(
+                    forecast = weather.hourlyForecast
+                )
+            }
+
             item {
                 Text(
                     weather.city.name,

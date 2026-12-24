@@ -6,6 +6,8 @@ import com.novaweather.app.data.remote.RetrofitClient
 import com.novaweather.app.domain.model.City
 import com.novaweather.app.domain.model.Weather
 import com.novaweather.app.domain.model.DailyForecast
+import com.novaweather.app.domain.model.HourlyForecast
+import java.time.LocalDateTime
 
 class WeatherRepository(
     private val geocodingApi: GeocodingApi =
@@ -51,6 +53,33 @@ class WeatherRepository(
             )
         }
 
+        val currentTime = LocalDateTime.parse(current.time)
+
+        val hourlyForecast = response.hourly?.let { hourly ->
+            hourly.time.mapIndexedNotNull { index, time ->
+                val dateTime = LocalDateTime.parse(time)
+
+                if (dateTime.isBefore(currentTime)) {
+                    return@mapIndexedNotNull null
+                }
+
+                val temperature = hourly.temperature.getOrNull(index)
+                    ?: return@mapIndexedNotNull null
+
+                val weatherCode = hourly.weatherCode.getOrNull(index)
+                    ?: return@mapIndexedNotNull null
+
+                HourlyForecast(
+                    time = time,
+                    temperature = temperature,
+                    weatherCode = weatherCode,
+                    precipitationProbability =
+                        hourly.precipitationProbability.getOrNull(index),
+                    isDay = hourly.isDay.getOrNull(index) == 1
+                )
+            }.take(24)
+        }.orEmpty()
+
         return Weather(
             city = city,
             temperature = current.temperature,
@@ -61,7 +90,8 @@ class WeatherRepository(
             isDay = current.isDay == 1,
             timezone = response.timezone,
             updatedAt = current.time,
-            forecast = forecast
+            forecast = forecast,
+            hourlyForecast = hourlyForecast
         )
     }
 }

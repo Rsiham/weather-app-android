@@ -19,7 +19,8 @@ data class Weather(
     val isDay: Boolean,
     val timezone: String,
     val updatedAt: String,
-    val forecast: List<DailyForecast>
+    val forecast: List<DailyForecast>,
+    val hourlyForecast: List<HourlyForecast> = emptyList()
 )
 
 data class DailyForecast(
@@ -28,4 +29,13 @@ data class DailyForecast(
     val maxTemperature: Double,
     val minTemperature: Double,
     val precipitationProbability: Int?
+)
+
+
+data class HourlyForecast(
+    val time: String,
+    val temperature: Double,
+    val weatherCode: Int,
+    val precipitationProbability: Int?,
+    val isDay: Boolean
 )
